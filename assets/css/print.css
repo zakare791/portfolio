@@ -1,0 +1,23 @@
+/* Druckansicht: immer hell, ohne Navigation, mit sichtbaren Links */
+@page { margin: 18mm; }
+:root, :root[data-theme] {
+  color-scheme: light;
+  --bg: #fff; --ink: #000; --muted: #444; --line: #bbb; --accent: #000;
+}
+body { background: #fff; color: #000; font-size: 11pt; line-height: 1.5; }
+.skip, .site-header nav, .theme-switch, .site-footer .legal,
+.video, .back, .post-nav { display: none !important; }
+.site-header, .site-footer { padding-left: 0; padding-right: 0; }
+.site-footer { margin-top: 2rem; }
+main { padding: 0; }
+a { color: #000; text-decoration: underline; }
+.prose a[href^="http"]::after, .extras a[href^="http"]::after {
+  content: " (" attr(href) ")"; font-size: 0.85em; color: #444; word-break: break-all;
+}
+h1, h2 { break-after: avoid; }
+figure, .facts, .credits, blockquote, .festivals li, .grid li { break-inside: avoid; }
+.prose > * { max-width: none; }
+.prose > .figure--wide, .prose > .figure--full, .prose > .gallery {
+  width: 100%; margin-left: 0; transform: none;
+}
+.grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }

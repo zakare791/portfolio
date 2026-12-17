@@ -1,0 +1,61 @@
+---
+layout: default
+---
+<article class="project">
+  <header class="project-head">
+    <h1>{{ page.title }}</h1>
+    <dl class="facts">
+      {% if page.year %}<div><dt>Jahr</dt><dd>{{ page.year }}</dd></div>{% endif %}
+      {% if page.role %}<div><dt>Rolle</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      {% if page.genre %}<div><dt>Genre</dt><dd>{{ page.genre }}</dd></div>{% endif %}
+      {% if page.length %}<div><dt>Länge</dt><dd>{{ page.length }}</dd></div>{% endif %}
+    </dl>
+  </header>
+
+  {% if page.vimeo %}
+    {% include video.html provider="vimeo" id=page.vimeo title=page.title poster=page.thumb %}
+  {% elsif page.youtube %}
+    {% include video.html provider="youtube" id=page.youtube title=page.title poster=page.thumb %}
+  {% elsif page.thumb %}
+    {% assign cover_alt = page.alt | default: page.title %}
+    <figure class="project-cover">{% include img.html src=page.thumb alt=cover_alt sizes="(min-width: 64rem) 64rem, 100vw" loading="eager" %}</figure>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {% if page.credits or page.festivals or page.press %}
+  <div class="extras">
+    {% if page.credits %}
+    <section>
+      <h2>Credits</h2>
+      <dl class="credits">
+        {% for c in page.credits %}<dt>{{ c.role }}</dt><dd>{{ c.name }}</dd>{% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+    {% if page.festivals %}
+    <section>
+      <h2>Festivals &amp; Preise</h2>
+      <ul class="festivals">
+        {% for f in page.festivals %}<li><strong>{{ f.name }}</strong><span class="festival-meta">{{ f.year }}{% if f.note %} · {{ f.note }}{% endif %}</span></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% if page.press %}
+    <section class="press">
+      <h2>Pressestimmen</h2>
+      {% for q in page.press %}
+      <blockquote>
+        <p>„{{ q.quote }}“</p>
+        <footer>{% if q.url %}<a href="{{ q.url }}">{{ q.source }}</a>{% else %}{{ q.source }}{% endif %}</footer>
+      </blockquote>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <p class="back"><a href="{{ '/' | relative_url }}">Alle Projekte</a></p>
+</article>

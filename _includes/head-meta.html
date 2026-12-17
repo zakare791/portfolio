@@ -1,0 +1,44 @@
+{%- comment -%}Beschreibung, Open Graph und Twitter-Karte. Absolute Adressen nur, wenn site.url gesetzt ist.{%- endcomment -%}
+{%- assign has_url = false -%}
+{%- if site.url and site.url != "" -%}{%- assign has_url = true -%}{%- endif -%}
+
+{%- assign meta_title = site.title -%}
+{%- if page.title and page.url != "/" -%}{%- assign meta_title = page.title | append: " – " | append: site.title -%}{%- endif -%}
+
+{%- if page.description -%}
+  {%- assign meta_desc = page.description -%}
+{%- elsif page.collection == "posts" -%}
+  {%- assign meta_desc = page.excerpt | strip_html | strip_newlines | truncate: 160 -%}
+{%- else -%}
+  {%- assign meta_desc = site.description -%}
+{%- endif -%}
+
+{%- assign meta_image = "" -%}
+{%- assign meta_src = page.image | default: page.thumb -%}
+{%- if meta_src -%}
+  {%- if meta_src contains "." -%}
+    {%- unless meta_src contains ".svg" -%}{%- assign meta_image = meta_src -%}{%- endunless -%}
+  {%- else -%}
+    {%- assign meta_image = meta_src | append: "-og.jpg" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if meta_image == "" and site.og_image and site.og_image != "" -%}{%- assign meta_image = site.og_image -%}{%- endif -%}
+
+<meta name="description" content="{{ meta_desc | escape }}">
+{%- if page.url == "/404.html" %}
+  <meta name="robots" content="noindex">
+{%- endif %}
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta name="twitter:card" content="{% if has_url and meta_image != '' %}summary_large_image{% else %}summary{% endif %}">
+{%- if has_url %}
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  {%- if meta_image != "" %}
+  <meta property="og:image" content="{{ meta_image | absolute_url }}">
+  <meta property="og:image:alt" content="{{ page.alt | default: meta_title | escape }}">
+  {%- endif %}
+{%- endif %}

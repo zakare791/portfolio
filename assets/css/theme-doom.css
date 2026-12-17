@@ -1,0 +1,11 @@
+/* Theme "Doom" – überschreibt nur die Farbvariablen aus main.css */
+:root[data-theme="doom"] {
+  color-scheme: dark;
+  --bg: #0b0e0c;
+  --ink: #e9efe9;
+  --muted: #8b948b;
+  --line: #1f2620;
+  --accent: #79c43f;
+  --on-accent: #07100a;
+  --accent-hover: #a0e45e;
+}

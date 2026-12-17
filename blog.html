@@ -1,0 +1,23 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+---
+<section class="page blog-index">
+  <h1>Blog</h1>
+  {% if site.posts.size > 0 %}
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+        <span class="post-title">{{ post.title }}</span>
+        <span class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 30 }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>Noch keine Beiträge.</p>
+  {% endif %}
+</section>

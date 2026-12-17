@@ -1,0 +1,21 @@
+{%- comment -%}
+Bild mit automatischem srcset.
+Parameter: src, alt, sizes (optional), loading (optional, Standard: lazy).
+src ohne Dateiendung (z. B. /assets/img/still-01): srcset aus den Dateien des Skripts scripts/optimize_images.py.
+src mit Dateiendung (z. B. /assets/img/foto.jpg oder .svg): einfaches img ohne srcset.
+{%- endcomment -%}
+{%- assign img_loading = include.loading | default: "lazy" -%}
+{%- if include.src contains "." -%}
+<img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="{{ img_loading }}">
+{%- else -%}
+  {%- assign img_key = include.src | split: "/" | last -%}
+  {%- assign img_data = site.data.images[img_key] -%}
+  {%- if img_data -%}
+    {%- capture img_srcset -%}
+      {%- for w in img_data.widths -%}{{ include.src | append: "-" | append: w | append: ".webp" | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{%- endfor -%}
+    {%- endcapture -%}
+<img src="{{ include.src | append: '-' | append: img_data.width | append: '.webp' | relative_url }}" srcset="{{ img_srcset }}" sizes="{{ include.sizes | default: '100vw' }}" width="{{ img_data.width }}" height="{{ img_data.height }}" alt="{{ include.alt | escape }}" loading="{{ img_loading }}" decoding="async">
+  {%- else -%}
+<img src="{{ include.src | append: '-960.webp' | relative_url }}" alt="{{ include.alt | escape }}" loading="{{ img_loading }}" decoding="async">
+  {%- endif -%}
+{%- endif -%}

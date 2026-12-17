@@ -1,0 +1,39 @@
+title: Sébastien Joekel
+description: Film, Regie, Drehbuch, Schnitt
+lang: de
+# Kontakt-Adresse für Kontaktseite und Impressum (wird beim Bauen als HTML-Zeichencodes ausgegeben)
+email: hallo@deine-domain.de
+# WICHTIG für Sitemap und Social-Media-Vorschau: volle Adresse eintragen, z. B. https://deinname.github.io
+url: "https://zakare791.github.io"
+# Standard-Vorschaubild (JPG/PNG, mind. 1200x630 px) für Seiten ohne eigenes Bild, z. B. /assets/img/og-default.jpg
+og_image: ""
+baseurl: ""
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+permalink: /blog/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - scripts
+  - about.md
+  - blog.html
+  - assets/img/originals

@@ -1,0 +1,5 @@
+{%- comment -%}
+Galerie aus einer Liste im Front Matter (src, alt, caption je Bild).
+Parameter: images
+{%- endcomment -%}
+<div class="gallery">{%- for im in include.images -%}<figure class="figure">{% include img.html src=im.src alt=im.alt sizes="(min-width: 64rem) 21rem, (min-width: 700px) 33vw, 100vw" %}{% if im.caption %}<figcaption>{{ im.caption }}</figcaption>{% endif %}</figure>{%- endfor -%}</div>

@@ -1,0 +1,21 @@
+{% comment %}
+Aufruf: {% include video.html provider="vimeo" id="123456789" title="Filmtitel" poster="/assets/img/still.webp" %}
+provider: vimeo oder youtube. Das Video wird erst nach Klick geladen (assets/js/video.js).
+{% endcomment %}
+{% if include.provider == "vimeo" %}
+  {% assign name = "Vimeo" %}
+  {% assign src = "https://player.vimeo.com/video/" | append: include.id | append: "?dnt=1&autoplay=1" %}
+  {% assign direct = "https://vimeo.com/" | append: include.id %}
+{% else %}
+  {% assign name = "YouTube" %}
+  {% assign src = "https://www.youtube-nocookie.com/embed/" | append: include.id | append: "?autoplay=1" %}
+  {% assign direct = "https://www.youtube.com/watch?v=" | append: include.id %}
+{% endif %}
+<div class="video" data-src="{{ src }}" data-title="{{ include.title }}">
+  {% if include.poster %}{% include img.html src=include.poster alt="" sizes="(min-width: 64rem) 64rem, 100vw" %}{% endif %}
+  <div class="video-consent">
+    <p>Beim Abspielen werden Daten an {{ name }} übertragen. <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></p>
+    <button type="button" class="video-load">Video laden</button>
+    <noscript><p><a href="{{ direct }}">Video auf {{ name }} ansehen</a></p></noscript>
+  </div>
+</div>

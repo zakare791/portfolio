@@ -1,0 +1,11 @@
+/* Theme "Nacht" – überschreibt nur die Farbvariablen aus main.css */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15171b;
+  --ink: #e8e7e2;
+  --muted: #a0a3ab;
+  --line: #33363d;
+  --accent: #9aabff;
+  --on-accent: #15171b;
+  --accent-hover: #b8c3ff;
+}

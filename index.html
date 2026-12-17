@@ -1,0 +1,20 @@
+---
+layout: default
+title: Projekte
+permalink: /
+---
+{% assign projects = site.projects | sort: "year" | reverse %}
+<h1 class="visually-hidden">Projekte</h1>
+<ul class="grid">
+  {% for p in projects %}
+  <li>
+    <a href="{{ p.url | relative_url }}">
+      {%- assign thumb = p.thumb | default: "/assets/img/placeholder.svg" -%}
+      {%- assign thumb_alt = p.alt | default: p.title -%}
+      {% include img.html src=thumb alt=thumb_alt sizes="(min-width: 700px) 50vw, 100vw" %}
+      <span class="grid-title">{{ p.title }}</span>
+      <span class="grid-meta">{{ p.year }}{% if p.role %}, {{ p.role }}{% endif %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

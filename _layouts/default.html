@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} – {% endif %}{{ site.title }}</title>
+  {% include head-meta.html %}
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/theme-dark.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/theme-paper.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/theme-doom.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/print.css' | relative_url }}" media="print">
+  <script>
+    // Vor dem Rendern ausführen, damit die Seite nicht kurz im falschen Design aufblitzt.
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!/^[a-z0-9-]+$/.test(t || "")) {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default";
+        }
+        if (t !== "default") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <div class="header-right">
+    <nav aria-label="Hauptnavigation">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.collection == 'projects' %} aria-current="page"{% endif %}>Projekte</a>
+            {% assign nav_blog = site.pages | where: "url", "/blog/" | first %}
+      {% assign nav_about = site.pages | where: "url", "/about/" | first %}
+      {% if nav_blog %}<a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>{% endif %}
+      {% if nav_about %}<a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>{% endif %}
+      <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Kontakt</a>
+    </nav>
+    <label class="theme-switch" hidden>
+      <span>Design</span>
+      <select id="theme-select">
+        <option value="default">Beton</option>
+        <option value="dark">Nacht</option>
+        <option value="paper">Papier</option>
+        <option value="doom">Doom</option>
+      </select>
+    </label>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <span>© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
+    <span class="legal">
+      <a href="{{ '/impressum/' | relative_url }}">Impressum</a>
+      <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a>
+    </span>
+  </footer>
+  <script src="{{ '/assets/js/video.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+</body>
+</html>

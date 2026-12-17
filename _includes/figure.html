@@ -1,0 +1,16 @@
+{%- comment -%}
+Bild mit Bildunterschrift.
+Parameter: src, alt, caption (optional), size (optional: text = Standard, wide, full).
+{%- endcomment -%}
+{%- case include.size -%}
+  {%- when "wide" -%}
+    {%- assign fig_class = "figure figure--wide" -%}
+    {%- assign fig_sizes = "(min-width: 64rem) 64rem, 100vw" -%}
+  {%- when "full" -%}
+    {%- assign fig_class = "figure figure--full" -%}
+    {%- assign fig_sizes = "100vw" -%}
+  {%- else -%}
+    {%- assign fig_class = "figure" -%}
+    {%- assign fig_sizes = "(min-width: 38rem) 38rem, 100vw" -%}
+{%- endcase -%}
+<figure class="{{ fig_class }}">{% include img.html src=include.src alt=include.alt sizes=fig_sizes %}{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

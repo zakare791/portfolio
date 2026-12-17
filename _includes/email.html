@@ -1,0 +1,4 @@
+{%- comment -%}Gibt die Adresse aus site.email als verschlüsselten mailto-Link aus (Filter: _plugins/obfuscate_email.rb).{%- endcomment -%}
+{%- if site.email -%}
+<p class="email">E-Mail: <a href="{{ 'mailto:' | append: site.email | obfuscate_email }}">{{ site.email | obfuscate_email }}</a></p>
+{%- endif -%}

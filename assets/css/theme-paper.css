@@ -1,0 +1,10 @@
+/* Theme "Papier" – überschreibt nur die Farbvariablen aus main.css */
+:root[data-theme="paper"] {
+  --bg: #f3ead9;
+  --ink: #2b2118;
+  --muted: #6b5a48;
+  --line: #d6c7ac;
+  --accent: #a3411f;
+  --on-accent: #fff;
+  --accent-hover: #7d2f14;
+}
